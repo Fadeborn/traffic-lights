@@ -1,14 +1,11 @@
+const timeOfWork = 5000; //ms
+const WHITE = "rgb(255, 255, 255)";
+
 const redLight = document.querySelector("#red-light");
 const yellowLight = document.querySelector("#yellow-light");
 const greenLight = document.querySelector("#green-light");
-
-const WHITE = "rgb(255, 255, 255)";
-
-const delayThreeSec = 3000;
-let delayRed = 5000;
-let delayYellow = 5000;
-let delayGreen = 5000;
-let allDealay = delayRed + delayYellow ** 2 + delayGreen;
+const redCount = document.querySelector("#red-count");
+const greenCount = document.querySelector("#green-count");
 
 function getBGColor(light) {
   return window.getComputedStyle(light).getPropertyValue("background-color");
@@ -18,53 +15,79 @@ function lightOff(light) {
   light.style.backgroundColor = WHITE;
 }
 
-function isColorWhite(light) {
-  if (getBGColor(light) == WHITE) {
-    return true;
-  } else {
-    return false;
-  }
-}
+const decTimer = (light) => {
+  light.innerHTML = timeOfWork / 1000;
+  let counter = timeOfWork / 1000 - 1;
+  const interval = setInterval(() => {
+    if (counter > 0) {
+      light.innerHTML = `${counter--}`;
+    } else {
+      clearInterval(interval);
+      light.innerHTML = "";
+    }
+  }, 1000);
+};
+
+const setOfLight = (light, color) => {
+  lightOn(light, color);
+  decTimer(light);
+};
 
 function lightOn(light, color) {
-  if (color == "red") {
-    light.style.backgroundColor = "red";
-    delay = delayRed;
-  } else if (color == "yellow") {
-    light.style.backgroundColor = "yellow";
-    delay = delayYellow;
-  } else {
-    light.style.backgroundColor = "green";
-    delay = delayGreen;
-  }
+  light.style.backgroundColor = color;
 }
 
-const turnOnRed = () =>
-  setInterval(() => {
-    if (isColorWhite(redLight)) {
-      lightOn(redLight, "red");
-    } else {
-      lightOff(redLight);
-    }
-  }, delayRed);
+const start = () => {
+  setOfLight(redLight, "red");
+  setTimeout(lightOff, timeOfWork, redLight);
 
-const turnOnYellow = () =>
-  setInterval(() => {
-    if (isColorWhite(yellowLight)) {
-      lightOn(yellowLight, "yellow");
-    } else {
-      lightOff(yellowLight);
-    }
-  }, delayRed - delayYellow);
+  setTimeout(lightOn, timeOfWork - 2000, yellowLight, "yellow");
+  setTimeout(lightOff, timeOfWork, yellowLight);
 
-const turnOnGreen = () =>
-  setInterval(() => {
-    if (isColorWhite(greenLight)) {
-      lightOn(greenLight, "green");
-    } else {
-      lightOff(greenLight);
-    }
-  }, delayGreen + delayYellow + delayRed);
+  setTimeout(setOfLight, timeOfWork, greenLight, "green");
+  setTimeout(lightOff, timeOfWork * 2, greenLight);
+
+  setTimeout(lightOn, timeOfWork * 2 - 3000, yellowLight, "yellow");
+  setTimeout(lightOff, timeOfWork * 2, yellowLight);
+};
+
+start();
+
+setInterval(start, timeOfWork * 2);
+
+// EventLoop
+
+// let delayRed = 5000;
+// let delayYellow = 5000;
+// let delayGreen = 5000;
+// let allDealay = delayRed + delayYellow ** 2 + delayGreen;
+
+// while (true) {
+//   start();
+// }
+// const turnOnRed = setInterval(() => {
+//   if (isColorWhite(redLight)) {
+//     lightOn(redLight, "red");
+//   } else {
+//     lightOff(redLight);
+//   }
+// }, delayRed);
+
+// const turnOnYellow = setInterval(() => {
+//   if (isColorWhite(yellowLight)) {
+//     lightOn(yellowLight, "yellow");
+//   } else {
+//     lightOff(yellowLight);
+//   }
+// }, delayRed - delayYellow);
+
+// const turnOnGreen = setInterval(() => {
+//   if (isColorWhite(greenLight)) {
+//     lightOn(greenLight, "green");
+//   } else {
+//     lightOff(greenLight);
+//   }
+// }, delayGreen + delayYellow + delayRed);
 
 // let count = 0;
 

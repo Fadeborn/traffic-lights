@@ -15,7 +15,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 4em;
+    width: 20em;
     margin-left: 2em;
     margin-top: 0.5em;
     
@@ -26,8 +26,8 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: 2.5em;
-    height: 6em;
+    width: 7em;
+    height: 14em;
     border: solid 2px black;
     box-sizing: border-box;
     gap: 8px;
@@ -36,10 +36,13 @@ body {
 #red-light,
 #green-light,
 #yellow-light {
-    width: 1em;
-    height: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4em;
+    height: 4em;
     border: solid 2px black;
-    border-radius: 10px;
+    border-radius: 50%;
     background-color: white;
     transition: background-color 0.3s ease;
 }
